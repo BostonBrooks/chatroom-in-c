@@ -1,11 +1,9 @@
 echo Attempting to compile:
-gcc    -I ../\
-       ../chatroom/client.c\
+gcc    ./client.c\
   -lcsfml-system -lcsfml-graphics -lcsfml-window -lcsfml-network -g -lm -w\
   -o client.out
 
-gcc    -I ../\
-       ../chatroom/server.c\
+gcc    ./server.c\
   -lcsfml-system -lcsfml-graphics -lcsfml-window -lcsfml-network -g -lm -w\
   -o server.out
 

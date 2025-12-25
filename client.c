@@ -7,7 +7,7 @@
 #include <time.h>
 #include <stdatomic.h>
 #include <string.h>
-#include "chatroom/io.h"
+#include "io.h"
 #include <stdbool.h>
 
 pthread_mutex_t mutex;

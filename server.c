@@ -3,7 +3,7 @@
 #include <SFML/Graphics.h>
 #include <SFML/Window.h>
 #include <SFML/Network.h>
-#include "chatroom/io.h"
+#include "io.h"
 
 int main(void){
     printf("Hello, server!\n");
@@ -48,9 +48,9 @@ int main(void){
         while (flag == sfFalse) {
             flag = sfSocketSelector_wait(selector, sfSeconds(10));
 
-            //bbHere();
+            
         }
-//bbHere()
+
         if (sfSocketSelector_isTcpListenerReady(selector,listener) == sfTrue) {
             sfTcpSocket *socket = NULL;
             //socket = sfTcpSocket_create();
@@ -59,18 +59,18 @@ int main(void){
             if (status != sfSocketDone) {
                 printf("Could not accept socket\n");
             } else {}
-            //bbHere();
+            
             int i = 0;
             while (sockets[i] != NULL) {
                 i++;
                 //bbDebug("i = %d\n", i)
             }
             if (i < 8) {
-                //bbHere();
+                
                 sockets[i] = socket;
                 sfSocketSelector_addTcpSocket(selector, socket);
             } else {
-                //bbHere();
+                
                 sfTcpSocket_destroy(socket);
                 printf("Socket array full\n");
             }
@@ -81,10 +81,10 @@ int main(void){
 
         for(int i = 0; i < 8;i++){
             if (sockets[i] == NULL) continue;
-            //bbHere();
+            
             if(sfSocketSelector_isTcpSocketReady(selector, sockets[i]) ==
             sfTrue){
-                //bbHere();
+                
                 sfPacket* packet;
                 packet = sfPacket_create();
                 status = sfTcpSocket_receivePacket(sockets[i], packet);
@@ -93,7 +93,7 @@ int main(void){
                     sockets[i] = NULL;
                     continue;
                 }
-//bbHere();
+
                 char data[512];
 
                 sfPacket_readString(packet,data);
@@ -116,10 +116,10 @@ int main(void){
 
                 continue;
             }
-            //bbHere();
+            
         }
 
-        //bbHere();
+        
 
     }
 
